@@ -1,0 +1,149 @@
+{
+    "name": "AI Email Analysis & Summary",
+    "nodes": [
+        {
+            "parameters": {
+                "pollTimes": {
+                    "item": [
+                        {
+                            "mode": "everyMinute"
+                        }
+                    ]
+                }
+            },
+            "name": "Email Trigger (IMAP)",
+            "type": "n8n-nodes-base.emailReadImap",
+            "typeVersion": 2,
+            "position": [
+                250,
+                300
+            ],
+            "id": "1",
+            "credentials": {
+                "imap": {
+                    "id": "YOUR_IMAP_CREDENTIAL_ID",
+                    "name": "IMAP account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "model": "gpt-3.5-turbo",
+                "prompt": {
+                    "messages": [
+                        {
+                            "role": "system",
+                            "content": "You are a helpful assistant that analyzes the sentiment of emails. Return only one word: POSITIVE, NEGATIVE, or NEUTRAL."
+                        },
+                        {
+                            "role": "user",
+                            "content": "={{ $json.text }}"
+                        }
+                    ]
+                }
+            },
+            "name": "Analyze Sentiment",
+            "type": "n8n-nodes-base.openAi",
+            "typeVersion": 1,
+            "position": [
+                450,
+                300
+            ],
+            "id": "2",
+            "credentials": {
+                "openAiApi": {
+                    "id": "YOUR_OPENAI_CREDENTIAL_ID",
+                    "name": "OpenAI account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "model": "gpt-3.5-turbo",
+                "prompt": {
+                    "messages": [
+                        {
+                            "role": "system",
+                            "content": "Summarize the following email in a concise bulleted list."
+                        },
+                        {
+                            "role": "user",
+                            "content": "={{ $('Email Trigger (IMAP)').item.json.text }}"
+                        }
+                    ]
+                }
+            },
+            "name": "Summarize Email",
+            "type": "n8n-nodes-base.openAi",
+            "typeVersion": 1,
+            "position": [
+                650,
+                300
+            ],
+            "id": "3",
+            "credentials": {
+                "openAiApi": {
+                    "id": "YOUR_OPENAI_CREDENTIAL_ID",
+                    "name": "OpenAI account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "fromEmail": "bot@example.com",
+                "toEmail": "admin@example.com",
+                "subject": "=New Email Analysis: {{ $('Analyze Sentiment').item.json.content }}",
+                "text": "=Original Sender: {{ $('Email Trigger (IMAP)').item.json.from }}\n\nSentiment: {{ $('Analyze Sentiment').item.json.content }}\n\nSummary:\n{{ $json.content }}"
+            },
+            "name": "Send Summary",
+            "type": "n8n-nodes-base.emailSend",
+            "typeVersion": 2,
+            "position": [
+                850,
+                300
+            ],
+            "id": "4",
+            "credentials": {
+                "smtp": {
+                    "id": "YOUR_SMTP_CREDENTIAL_ID",
+                    "name": "SMTP account"
+                }
+            }
+        }
+    ],
+    "connections": {
+        "Email Trigger (IMAP)": {
+            "main": [
+                [
+                    {
+                        "node": "Analyze Sentiment",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Analyze Sentiment": {
+            "main": [
+                [
+                    {
+                        "node": "Summarize Email",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Summarize Email": {
+            "main": [
+                [
+                    {
+                        "node": "Send Summary",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    }
+}
