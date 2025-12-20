@@ -33,27 +33,48 @@ Menjalankan n8n di Docker adalah cara paling efisien untuk development di lokal 
 3.  **Akses n8n**
     Buka browser dan ketik: [http://localhost:5678](http://localhost:5678). Anda akan diminta membuat akun admin pertama kali.
 
-## 2. Contoh Workflow AI (Email -> Summary)
+## 2. Otomatisasi Konten Media Sosial Berbasis AI (Google Sheets -> AI -> Buffer)
 
-File `workflow.json` yang disertakan dalam folder ini berisi contoh workflow otomatisasi:
+### 📱 Deskripsi Workflow
+Workflow ini secara otomatis menghasilkan dan menjadwalkan konten media sosial di berbagai platform menggunakan AI, berdasarkan kalender konten Anda di Google Sheets.
 
-1.  **Menerima Email**: Trigger saat ada email baru masuk (IMAP).
-2.  **Analisis Sentimen**: Menggunakan AI untuk menentukan nada email.
-3.  **Ringkasan**: Membuat ringkasan isi email.
-4.  **Kirim Laporan**: Mengirimkan hasil analisis ke email tujuan.
+### 🚀 Cara Kerja:
+1.  **Trigger Harian**: Berjalan setiap hari pukul 09.00 untuk memeriksa kalender konten Anda.
+2.  **Baca Google Sheets**: Membaca topik yang dijadwalkan dari spreadsheet.
+3.  **Generasi Konten AI**: Menggunakan OpenAI untuk menghasilkan konten spesifik untuk setiap platform (Twitter, LinkedIn, Instagram).
+4.  **Generasi Gambar**: Membuat gambar pendukung menggunakan DALL-E.
+5.  **Penjadwalan Otomatis**: Menjadwalkan postingan melalui Buffer atau Hootsuite.
+6.  **Update Status**: Memperbarui spreadsheet dengan status postingan terbaru.
+7.  **Analitik**: Melacak metrik interaksi dan performa secara otomatis.
+
+### 🛠 Persyaratan Pengaturan:
+- **Google Sheets**: Dengan template kalender konten (Tanggal, Topik, Platform, dll).
+- **OpenAI API Key**: Akses ke GPT-4 dan DALL-E.
+- **Buffer/Hootsuite**: Akun untuk menjadwalkan postingan ke media sosial.
+- **Akses API Media Sosial**: Kredensial untuk platform yang digunakan.
+- **Google Drive**: Untuk penyimpanan aset gambar yang dihasilkan.
+
+### ⚙️ Opsi Kustomisasi:
+- Sesuaikan waktu dan frekuensi posting harian.
+- Kustomisasi prompt AI agar sesuai dengan *brand voice* Anda.
+- Tambahkan platform sosial lainnya sesuai kebutuhan.
+- Modifikasi tipe dan format konten (misal: hanya teks atau menyertakan video).
+- Integrasikan riset hashtag dan tren terkini.
+
+### 🎯 Sangat Cocok Untuk:
+- **Tim Pemasaran**: Mengelola banyak akun dengan lebih efisien.
+- **Content Creator**: Menjaga konsistensi jadwal posting.
+- **Bisnis Kecil**: Mengotomatiskan kehadiran media sosial tanpa tim khusus.
+- **Agensi**: Mempermudah pengelolaan konten untuk berbagai klien.
 
 ### Cara Import Workflow:
-1.  Buka n8n di browser.
+1.  Buka n8n di browser ([http://localhost:5678](http://localhost:5678)).
 2.  Klik menu **Workflows** > **Import from File**.
-3.  Pilih file `workflow.json`.
-4.  Sesuaikan kredensial (Email & OpenAI/AI Service) pada node yang bertanda merah.
+3.  Pilih file `workflow.json` yang ada di folder ini.
+4.  Sesuaikan kredensial (Google Sheets, OpenAI, & Buffer) pada node yang bertanda merah atau memiliki peringatan.
 
-### Sample Workflow
-Cara Menghubungkan n8n ke Google Sheets
-https://www.hostinger.com/id/tutorial/cara-menggunakan-n8n-dengan-google-sheets
-
-Template Workflow yang dipakai
-http://localhost:5678/templates/7517
-
-OpenAI API Key
-https://www.codecademy.com/article/creating-an-openai-api-key
+---
+### Sumber Daya Tambahan:
+- **Cara Menghubungkan n8n ke Google Sheets**: [Panduan Hostinger](https://www.hostinger.com/id/tutorial/cara-menggunakan-n8n-dengan-google-sheets)
+- **Template Workflow Asli**: [n8n Template 7517](http://localhost:5678/templates/7517)
+- **Cara Membuat OpenAI API Key**: [Panduan Codecademy](https://www.codecademy.com/article/creating-an-openai-api-key)
