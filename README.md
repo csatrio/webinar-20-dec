@@ -39,6 +39,26 @@ source .venv/bin/activate  # Di Windows, gunakan `.venv\Scripts\activate`
 pip install -r requirements.txt
 ```
 
+### 4. VS Code: Auto-activate `.venv` (recommended) 🔧
+Jika Anda menggunakan **Visual Studio Code**, saya sudah menambahkan workspace settings agar terminal terintegrasi otomatis mengenali dan mengaktifkan `.venv` pada setiap sesi terminal baru.
+
+- Pengaturan penting ditambahkan di `.vscode/settings.json`:
+  - `python.defaultInterpreterPath`: `${workspaceFolder}/.venv/bin/python`
+  - `python.terminal.activateEnvironment`: `true`
+
+Jika terminal tidak otomatis mengaktifkan venv:
+1. Pastikan ekstensi **Python** (`ms-python.python`) terpasang.
+2. Klik status bar Python di VS Code, pilih interpreter yang menunjuk ke `.venv`.
+3. Buka terminal baru (Terminal → New Terminal) — environment seharusnya aktif.
+
+Jika Anda ingin membuat `.venv` sekarang:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+
 ## Cara Menjalankan
 
 ### 1. Jalankan Aplikasi

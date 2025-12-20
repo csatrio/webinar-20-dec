@@ -12,3 +12,5 @@ numpy
 matplotlib
 seaborn
 scikit-learn
+matplotlib-inline
+ipykernel
