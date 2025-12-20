@@ -47,3 +47,13 @@ File `workflow.json` yang disertakan dalam folder ini berisi contoh workflow oto
 2.  Klik menu **Workflows** > **Import from File**.
 3.  Pilih file `workflow.json`.
 4.  Sesuaikan kredensial (Email & OpenAI/AI Service) pada node yang bertanda merah.
+
+### Sample Workflow
+Cara Menghubungkan n8n ke Google Sheets
+https://www.hostinger.com/id/tutorial/cara-menggunakan-n8n-dengan-google-sheets
+
+Template Workflow yang dipakai
+http://localhost:5678/templates/7517
+
+OpenAI API Key
+https://www.codecademy.com/article/creating-an-openai-api-key
